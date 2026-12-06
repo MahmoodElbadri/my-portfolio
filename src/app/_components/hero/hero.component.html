@@ -1,67 +1,35 @@
-<div class="hero-content">
-  <div class="container">
+<div class="hero-content container px-4 px-lg-5">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="availability">Available for new projects</p>
 
-    <div class="hero-main row align-items-center text-center text-lg-start">
+      <h1 class="hero-title">
+        <span class="hero-greeting">Hi, I'm</span>
+        Mahmood <em>Elbadri.</em>
+      </h1>
 
-      <!-- Left Column: Photo -->
-      <div class="col-lg-5 mb-5 mb-lg-0 d-flex justify-content-center justify-content-lg-end pe-lg-5">
-        <div class="profile-photo-container">
-          <img src="assets/me3.webp" alt="Mahmood Elbadri" loading="eager" fetchpriority="high" width="350" height="350"
-            class="profile-photo">
-          <div class="photo-glow"></div>
-        </div>
+      <h2 class="hero-role">
+        <span class="visually-hidden">I'm a Full Stack Developer</span>
+        <span class="role-animation" aria-hidden="true">I'm a {{ currentRoleText() }}<span class="typing-caret"></span></span>
+      </h2>
+
+      <p class="hero-description">
+        Building scalable full-stack applications <strong>with .NET, Angular, and TypeScript.</strong>
+      </p>
+
+      <div class="hero-actions">
+        <a class="site-button site-button-filled" href="#projects" (click)="$event.preventDefault(); scrollToSection('projects')">
+          View Projects <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+        </a>
+        <a class="site-button" href="#contact" (click)="$event.preventDefault(); scrollToSection('contact')">
+          Contact Me
+        </a>
       </div>
-
-      <!-- Right Column: Content -->
-      <div class="col-lg-7 ps-lg-4">
-
-        <!-- Minimalist Status Badge -->
-        <div class="glass-badge mb-4">
-          <span class="status-dot"></span> Available for new projects
-        </div>
-
-        <!-- Massive Clean Title -->
-        <h1 class="hero-title">
-          Hi, I'm <br class="d-none d-lg-block">
-          <span class="text-gradient-accent">Mahmood Elbadri</span> 👋
-        </h1>
-
-        <!-- Elegant Subtitle with Typing Animation -->
-        <div class="role-container mt-4 mb-4 justify-content-center justify-content-lg-start">
-          <h2 class="hero-subtitle">
-            I'm a <span class="typing-text text-gradient">{{ currentRoleText() }}</span><span class="cursor">|</span>
-          </h2>
-        </div>
-
-        <p class="hero-description mx-auto mx-lg-0 mb-5">
-          <!-- Building scalable full stack applications with .NET, Angular, and TypeScript.
-        -->
-          Building scalable Full-Stack Applications 
-          <strong style="color: var(--text-primary);">with .NET, Angular, and TypeScript.</strong>
-
-        </p>
-
-        <!-- Glass Actions -->
-        <div class="hero-actions justify-content-center justify-content-lg-start">
-          <a class="glass-button primary-action" (click)="scrollToSection('projects')">
-            View Projects <i class="bi bi-arrow-down-short"></i>
-          </a>
-          <a class="glass-button secondary-action" (click)="scrollToSection('contact')">
-            Contact Me
-          </a>
-        </div>
-
-      </div>
-
     </div>
 
+    <figure class="portrait-frame">
+      <img src="assets/me3.webp" alt="Mahmood Elbadri" loading="eager" fetchpriority="high"
+        width="350" height="350" class="profile-photo">
+    </figure>
   </div>
-
-  <!-- Decorative Elements -->
-  <div class="hero-decoration">
-    <div class="decoration-circle circle-1"></div>
-    <div class="decoration-circle circle-2"></div>
-    <div class="decoration-circle circle-3"></div>
-  </div>
-
 </div>

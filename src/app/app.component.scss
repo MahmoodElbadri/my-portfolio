@@ -1,0 +1,16 @@
+.page-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100svh, 60rem);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 74% 36%, var(--surface-raised), transparent 57%);
+}
+
+#projects,
+#contact {
+  background: var(--page-bg);
+}
+
+#skills {
+  background: color-mix(in srgb, var(--surface) 55%, var(--page-bg));
+}

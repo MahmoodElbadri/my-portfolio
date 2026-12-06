@@ -1,30 +1,31 @@
-<nav class="navbar navbar-expand-lg fixed-top" [ngClass]="{'navbar-scrolled': isScrolled}">
-  <div class="container">
-    <a class="navbar-brand fw-bold" (click)="scrollToSection('home')">MAHMOOD.<span>ELBADRI</span></a>
+<nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
+  <div class="container px-4 px-lg-5">
+    <a class="navbar-brand" href="#home" (click)="navigate($event, 'home')">
+      Mahmood <em>Elbadri</em>
+    </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
+    <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+      <span class="menu-icon" aria-hidden="true"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
+    <div class="collapse navbar-collapse" [class.show]="menuOpen()" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item">
-          <a class="nav-link" (click)="scrollToSection('home')">Home</a>
+          <a class="nav-link" href="#home" (click)="navigate($event, 'home')">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" (click)="scrollToSection('projects')">Projects</a>
-        </li> 
+          <a class="nav-link" href="#projects" (click)="navigate($event, 'projects')">Projects</a>
+        </li>
         <li class="nav-item">
-          <a class="nav-link" (click)="scrollToSection('skills')">Skills</a>
+          <a class="nav-link" href="#skills" (click)="navigate($event, 'skills')">Skills</a>
         </li>
         <li class="nav-item ms-lg-3">
-          <a class="nav-link contact-btn-pro" (click)="scrollToSection('contact')">
-            <span>Contact Me</span>
+          <a class="site-button site-button-filled contact-button" href="#contact" (click)="navigate($event, 'contact')">
+            Contact Me <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
           </a>
         </li>
-
       </ul>
-
     </div>
   </div>
 </nav>

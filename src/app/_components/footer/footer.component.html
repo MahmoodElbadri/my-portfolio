@@ -1,19 +1,16 @@
 <footer class="footer-section py-5">
-  <div class="container">
+  <div class="container px-4 px-lg-5">
     @if (showScrollBtn()) {
     <div class="scroll-top-fixed">
       <button (click)="scrollToTop()" class="btn-scroll-top" title="Back to Top">
-        <i class="bi bi-arrow-up-short"></i>
-        <div class="pulse-ring"></div>
+        <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
       </button>
     </div>
   }
     <div class="row align-items-center">
       <div class="col-md-4 text-center text-md-start mb-4 mb-md-0">
-        <h4 class="text-white fw-bold mb-2">
-          Mahmood<span class="text-primary">.Elbadri</span>
-        </h4>
-        <p class="text-muted small mb-0">
+        <p class="footer-name">Mahmood <em>Elbadri</em></p>
+        <p class="footer-note small mb-0">
           Building robust software with a focus on quality and performance.
           Bridging the gap between QA and Full Stack Development.
         </p>
@@ -24,6 +21,8 @@
           <a
             href="https://github.com/mahmoodelbadri"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
             class="social-link"
           >
             <i class="bi bi-github"></i>
@@ -31,6 +30,8 @@
           <a
             href='https://linkedin.com/in/mahmoodelbadri'
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
             class="social-link"
           >
             <i class="bi bi-linkedin"></i>
@@ -39,11 +40,13 @@
             href="mailto:mahmoud.elbadry357@gmail.com?subject=Professional%20Inquiry%20-%20CV%20Request&body=Dear%20Mahmoud%2C%0D%0A%0D%0AI%20hope%20this%20email%20finds%20you%20well.%0D%0A%0D%0AI%20came%20across%20your%20portfolio%20and%20was%20impressed%20by%20your%20technical%20expertise.%20I%20would%20like%20to%20request%20a%20copy%20of%20your%20CV%20to%20explore%20potential%20collaboration%20opportunities.%0D%0A%0D%0ALooking%20forward%20to%20hearing%20from%20you.%0D%0A%0D%0ABest%20regards%2C%0D%0A%5BName%5D%0D%0A%5BCompany%2FOrganization%5D"
             class="social-link"
           >
-            <i class="bi bi-envelope"></i>
+            <i class="bi bi-envelope" role="img" aria-label="Email"></i>
           </a>
           <a
-            href="https://wa.me/+201099565685"
+            href="https://wa.me/+20109956?text=Hello%2C%20I%20found%20your%20website%20and%20I%20am%20interested%20in%20working%20with%20you.5685/"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
             class="social-link"
           >
             <i class="bi bi-whatsapp"></i>
@@ -52,10 +55,10 @@
       </div>
 
       <div class="col-md-4 text-center text-md-end">
-        <p class="text-muted small mb-0">
+        <p class="footer-note small mb-0">
           <strong>Mahmood Salah Elbadri</strong>
           <br />
-          All Rights Reserved &copy; {{ time }} .           
+          &copy; {{ time }} All Rights Reserved
         </p>
       </div>
     </div>

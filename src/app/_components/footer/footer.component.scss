@@ -1,75 +1,64 @@
 .footer-section {
   position: relative;
   z-index: 2;
-  border-top: 1px solid var(--glass-border);
-  background: transparent;
-  padding: 60px 0 40px;
+  border-top: 1px solid var(--line);
+  background: var(--footer-bg);
+  color: var(--text-primary);
 }
 
-.social-link {
-  font-size: 1.5rem;
-  color: var(--text-secondary);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-block;
-  
-  &:hover {
-    color: var(--text-primary);
-    transform: translateY(-4px) scale(1.1);
+.footer-name {
+  margin-bottom: 0.5rem;
+  font: 400 1.75rem/1.1 var(--font-display);
+  letter-spacing: -0.05em;
+
+  em {
+    color: var(--text-secondary);
   }
 }
 
-.text-primary {
-  color: var(--accent-1) !important;
+.footer-note {
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text-primary);
+  }
 }
 
-.text-white {
-  color: var(--text-primary) !important;
+.social-link,
+.btn-scroll-top {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.text-muted {
-  color: var(--text-secondary) !important;
+.social-link:hover {
+  background: var(--text-primary);
+  color: var(--footer-bg);
+}
+
+.social-link:focus-visible {
+  outline-color: var(--text-primary);
 }
 
 .scroll-top-fixed {
   position: fixed;
-  bottom: 40px;
-  right: 40px;
-  z-index: 9999;
-  animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  right: clamp(0.75rem, 3vw, 2rem);
+  bottom: clamp(0.75rem, 3vw, 2rem);
+  z-index: 999;
 }
 
 .btn-scroll-top {
-  width: 50px;
-  height: 50px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  color: var(--text-primary);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--glass-glow);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-  }
-}
-
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    background: var(--accent-hover);
   }
 }

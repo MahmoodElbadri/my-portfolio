@@ -64,6 +64,11 @@ export class HeroComponent implements OnInit, OnDestroy {
   mouseY = signal(0);
 
   ngOnInit() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.currentRoleText.set(this.roles[0]);
+      return;
+    }
+
     this.typeRole();
   }
 
@@ -111,11 +116,8 @@ export class HeroComponent implements OnInit, OnDestroy {
   }
 
   scrollToSection(sectionId: string) {
-  const element = document.getElementById(sectionId);
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(sectionId)?.scrollIntoView();
   }
-}
 
   downloadCV() {
     // For now just open email client since no CV exists

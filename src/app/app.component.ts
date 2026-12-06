@@ -8,7 +8,6 @@ import { ProjectsCarouselComponent } from './_components/projects-carousel/proje
 import { SkillsComponent } from './_components/skills/skills.component';
 import { ContactsComponent } from './_components/contacts/contacts.component';
 import { FooterComponent } from './_components/footer/footer.component';
-import { CursorComponent } from './_components/cursor/cursor.component';
 import { ParticleWebComponent } from './_components/particle-web/particle-web.component';
 
 @Component({
@@ -22,7 +21,6 @@ import { ParticleWebComponent } from './_components/particle-web/particle-web.co
     SkillsComponent,
     ContactsComponent,
     FooterComponent,
-    CursorComponent,
     ParticleWebComponent
   ],
   templateUrl: './app.component.html',

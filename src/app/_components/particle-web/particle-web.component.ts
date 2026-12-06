@@ -1,270 +1,204 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, NgZone, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
-
-class Spark {
-  public x: number;
-  public y: number;
-  public dirX: number;
-  public dirY: number;
-  public size: number;
-  public color: string;
-  public alpha: number = 1.0;
-  public decay: number;
-
-  constructor(x: number, y: number) {
-    this.x = x;
-    this.y = y;
-
-    // Spark starburst vectors
-    const angle = Math.random() * Math.PI * 2;
-    const speed = Math.random() * 4 + 2.5;
-    this.dirX = Math.cos(angle) * speed;
-    this.dirY = Math.sin(angle) * speed;
-
-    this.size = Math.random() * 3 + 2.2;
-
-    // Glowing cyber neon colors
-    const colors = [
-      'rgba(6, 182, 212, ALPHA)',  // Cyber Cyan
-      'rgba(236, 72, 153, ALPHA)', // Hot Pink
-      'rgba(168, 85, 247, ALPHA)', // Neon Violet
-      'rgba(250, 204, 21, ALPHA)'  // Twinkling Gold
-    ];
-    this.color = colors[Math.floor(Math.random() * colors.length)];
-    this.decay = Math.random() * 0.02 + 0.018;
-  }
-
-  draw(ctx: CanvasRenderingContext2D) {
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-    ctx.fillStyle = this.color.replace('ALPHA', this.alpha.toFixed(2));
-
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = this.color.replace('ALPHA', '0.9');
-
-    ctx.fill();
-    ctx.restore();
-  }
-
-  update() {
-    this.x += this.dirX;
-    this.y += this.dirY;
-
-    // Soft air drag & gravity pull
-    this.dirX *= 0.97;
-    this.dirY *= 0.97;
-    this.dirY += 0.06; // subtle gravity
-
-    this.alpha -= this.decay;
-  }
-}
-
-interface GridPoint {
-  x: number;
-  y: number;
-  baseX: number;
-  baseY: number;
-}
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  NgZone,
+  viewChild,
+} from '@angular/core';
 
 @Component({
   selector: 'app-particle-web',
   standalone: true,
-  template: `<canvas #canvas></canvas>`,
+  host: { 'aria-hidden': 'true' },
+  template: `
+    <span #fish class="fish" hidden>
+      <span class="fish-tail"></span>
+      <span class="fish-fin"></span>
+      <span class="fish-body"></span>
+    </span>
+  `,
   styles: [`
-    canvas {
+    :host {
+      pointer-events: none;
+    }
+
+    :host::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0 0 auto;
+      height: min(100svh, 60rem);
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(rgb(0 0 0 / 32%), transparent 95%);
+      content: '';
+    }
+
+    .fish {
       position: fixed;
+      z-index: 4;
       top: 0;
       left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1; /* Under cursor outline but above aurora background */
-      pointer-events: none; /* Ignore click blockages */
+      width: 36px;
+      height: 20px;
+      filter: drop-shadow(0 2px 4px rgb(10 15 24 / 65%));
+      pointer-events: none;
+    }
+
+    .fish-tail,
+    .fish-fin,
+    .fish-body {
+      position: absolute;
+    }
+
+    .fish-tail {
+      inset: 2px auto 2px 0;
+      width: 14px;
+      background: var(--accent);
+      clip-path: polygon(0 0, 100% 45%, 100% 55%, 0 100%, 26% 50%);
+      transform-origin: right center;
+    }
+
+    .fish.swimming .fish-tail {
+      animation: fish-tail-stroke 220ms ease-in-out infinite alternate;
+    }
+
+    .fish-fin {
+      top: 0;
+      left: 15px;
+      width: 11px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 0 100% 0 0;
+      transform: skewX(-22deg);
+    }
+
+    .fish-body {
+      inset: 4px 0 2px 9px;
+      border-radius: 62% 58% 55% 65%;
+      background: linear-gradient(165deg, var(--accent-hover), var(--accent) 60%, #76a0d3);
+    }
+
+    .fish-body::before {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--on-accent);
+      content: '';
+    }
+
+    .fish-body::after {
+      position: absolute;
+      top: 3px;
+      right: 11px;
+      width: 5px;
+      height: 8px;
+      border-right: 1px solid rgb(23 36 58 / 35%);
+      border-radius: 50%;
+      content: '';
+    }
+
+    @keyframes fish-tail-stroke {
+      from { transform: rotate(-17deg) scaleX(0.75); }
+      to { transform: rotate(17deg); }
     }
   `],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ParticleWebComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
+export class ParticleWebComponent {
+  private readonly fish = viewChild.required<ElementRef<HTMLElement>>('fish');
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly zone = inject(NgZone);
 
-  private ctx!: CanvasRenderingContext2D;
-  private gridPoints: GridPoint[] = [];
-  private sparks: Spark[] = [];
-  private animationFrameId: number = 0;
-  private mouse = { x: -1000, y: -1000 };
-
-  constructor(private ngZone: NgZone) {}
-
-  @HostListener('window:mousemove', ['$event'])
-  onMouseMove(event: MouseEvent) {
-    this.mouse.x = event.clientX;
-    this.mouse.y = event.clientY;
+  constructor() {
+    afterNextRender(() => this.zone.runOutsideAngular(() => this.followPointer()));
   }
 
-  @HostListener('window:mouseleave')
-  onMouseLeave() {
-    this.mouse.x = -1000;
-    this.mouse.y = -1000;
-  }
+  private followPointer(): void {
+    const fish = this.fish().nativeElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
+    const followingDistance = 28;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let heading = 0;
+    let frame: number | undefined;
+    let previousTime = 0;
 
-  @HostListener('window:resize')
-  onResize() {
-    this.setCanvasSize();
-    this.initGrid();
-  }
+    const draw = () => {
+      const upright = Math.cos(heading) < 0 ? -1 : 1;
+      fish.style.transform =
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${heading}rad) scaleY(${upright})`;
+    };
 
-  @HostListener('window:mousedown', ['$event'])
-  onWindowClick(event: MouseEvent) {
-    // Spectacular starburst explosion on mouse clicks
-    for (let i = 0; i < 28; i++) {
-      this.sparks.push(new Spark(event.clientX, event.clientY));
-    }
-  }
+    const swim = (time: number) => {
+      frame = undefined;
+      const elapsed = Math.max(0, Math.min(time - previousTime, 32));
+      previousTime = time;
 
-  ngAfterViewInit() {
-    const canvas = this.canvasRef.nativeElement;
-    this.ctx = canvas.getContext('2d')!;
-    this.setCanvasSize();
-    this.initGrid();
+      const dx = targetX - x;
+      const dy = targetY - y;
+      const distance = Math.hypot(dx, dy);
+      if (distance <= followingDistance + 1) {
+        fish.classList.remove('swimming');
+        return;
+      }
 
-    this.ngZone.runOutsideAngular(() => {
-      this.animate();
+      const step = Math.min((distance - followingDistance) * (1 - Math.exp(-elapsed / 135)), elapsed * 1.4);
+      x += dx / distance * step;
+      y += dy / distance * step;
+
+      const turn = Math.atan2(dy, dx) - heading;
+      const shortestTurn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      heading += shortestTurn * (1 - Math.exp(-elapsed / 70));
+      draw();
+      frame = window.requestAnimationFrame(swim);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (fish.hidden) {
+        x = targetX + (targetX < window.innerWidth / 2 ? 64 : -64);
+        y = targetY;
+        heading = Math.atan2(targetY - y, targetX - x);
+        draw();
+        fish.hidden = false;
+      }
+
+      if (frame === undefined && Math.hypot(targetX - x, targetY - y) > followingDistance + 1) {
+        fish.classList.add('swimming');
+        previousTime = performance.now();
+        frame = window.requestAnimationFrame(swim);
+      }
+    };
+
+    const hide = () => {
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      frame = undefined;
+      fish.classList.remove('swimming');
+      fish.hidden = true;
+    };
+
+    window.addEventListener('pointermove', move, options);
+    document.documentElement.addEventListener('pointerleave', hide, options);
+    window.addEventListener('blur', hide, options);
+    reducedMotion.addEventListener('change', hide, options);
+    this.destroyRef.onDestroy(() => {
+      listeners.abort();
+      hide();
     });
   }
-
-  ngOnDestroy() {
-    cancelAnimationFrame(this.animationFrameId);
-  }
-
-  private setCanvasSize() {
-    const canvas = this.canvasRef.nativeElement;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  private initGrid() {
-    this.gridPoints = [];
-    const spacing = 45; // grid cell density
-    const cols = Math.ceil(window.innerWidth / spacing) + 2;
-    const rows = Math.ceil(window.innerHeight / spacing) + 2;
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const x = (c - 0.5) * spacing;
-        const y = (r - 0.5) * spacing;
-        this.gridPoints.push({
-          x,
-          y,
-          baseX: x,
-          baseY: y
-        });
-      }
-    }
-  }
-
-  private animate = () => {
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    const radius = 220; // mouse gravity influence radius
-    const spacing = 45;
-    const cols = Math.ceil(window.innerWidth / spacing) + 2;
-    const rows = Math.ceil(window.innerHeight / spacing) + 2;
-
-    // 1. Spacetime gravity grid warp physics
-    for (let i = 0; i < this.gridPoints.length; i++) {
-      const pt = this.gridPoints[i];
-      if (this.mouse.x !== -1000) {
-        const dx = this.mouse.x - pt.baseX;
-        const dy = this.mouse.y - pt.baseY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < radius) {
-          const force = (radius - distance) / radius;
-          const angle = Math.atan2(dy, dx);
-          // Pull spacetime coordinate points towards mouse
-          const warp = force * 38;
-          pt.x = pt.baseX + Math.cos(angle) * warp;
-          pt.y = pt.baseY + Math.sin(angle) * warp;
-        } else {
-          pt.x += (pt.baseX - pt.x) * 0.12;
-          pt.y += (pt.baseY - pt.y) * 0.12;
-        }
-      } else {
-        pt.x += (pt.baseX - pt.x) * 0.12;
-        pt.y += (pt.baseY - pt.y) * 0.12;
-      }
-    }
-
-    // 2. Draw horizontal warp lines
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols - 1; c++) {
-        const idxA = r * cols + c;
-        const idxB = r * cols + (c + 1);
-        if (idxA < this.gridPoints.length && idxB < this.gridPoints.length) {
-          const ptA = this.gridPoints[idxA];
-          const ptB = this.gridPoints[idxB];
-
-          const avgX = (ptA.x + ptB.x) / 2;
-          const avgY = (ptA.y + ptB.y) / 2;
-          const mouseDist = this.mouse.x !== -1000 ? Math.sqrt((avgX - this.mouse.x) * (avgX - this.mouse.x) + (avgY - this.mouse.y) * (avgY - this.mouse.y)) : 1000;
-
-          if (mouseDist < radius) {
-            const glow = (radius - mouseDist) / radius;
-            this.ctx.strokeStyle = `rgba(6, 182, 212, ${0.12 + glow * 0.44})`; // Glowing cyan on warp
-            this.ctx.lineWidth = 0.65 + glow * 0.75;
-          } else {
-            this.ctx.strokeStyle = 'rgba(168, 85, 247, 0.11)'; // default soft resting purple
-            this.ctx.lineWidth = 0.65;
-          }
-
-          this.ctx.beginPath();
-          this.ctx.moveTo(ptA.x, ptA.y);
-          this.ctx.lineTo(ptB.x, ptB.y);
-          this.ctx.stroke();
-        }
-      }
-    }
-
-    // 3. Draw vertical warp lines
-    for (let c = 0; c < cols; c++) {
-      for (let r = 0; r < rows - 1; r++) {
-        const idxA = r * cols + c;
-        const idxB = (r + 1) * cols + c;
-        if (idxA < this.gridPoints.length && idxB < this.gridPoints.length) {
-          const ptA = this.gridPoints[idxA];
-          const ptB = this.gridPoints[idxB];
-
-          const avgX = (ptA.x + ptB.x) / 2;
-          const avgY = (ptA.y + ptB.y) / 2;
-          const mouseDist = this.mouse.x !== -1000 ? Math.sqrt((avgX - this.mouse.x) * (avgX - this.mouse.x) + (avgY - this.mouse.y) * (avgY - this.mouse.y)) : 1000;
-
-          if (mouseDist < radius) {
-            const glow = (radius - mouseDist) / radius;
-            this.ctx.strokeStyle = `rgba(6, 182, 212, ${0.12 + glow * 0.44})`;
-            this.ctx.lineWidth = 0.65 + glow * 0.75;
-          } else {
-            this.ctx.strokeStyle = 'rgba(168, 85, 247, 0.11)';
-            this.ctx.lineWidth = 0.65;
-          }
-
-          this.ctx.beginPath();
-          this.ctx.moveTo(ptA.x, ptA.y);
-          this.ctx.lineTo(ptB.x, ptB.y);
-          this.ctx.stroke();
-        }
-      }
-    }
-
-    // 4. Draw click sparks
-    for (let i = this.sparks.length - 1; i >= 0; i--) {
-      this.sparks[i].update();
-      if (this.sparks[i].alpha <= 0) {
-        this.sparks.splice(i, 1);
-      } else {
-        this.sparks[i].draw(this.ctx);
-      }
-    }
-
-    this.animationFrameId = requestAnimationFrame(this.animate);
-  };
 }
-        

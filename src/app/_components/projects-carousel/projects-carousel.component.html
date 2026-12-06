@@ -1,26 +1,23 @@
 <div class="container px-4 px-lg-5">
   
-  <div class="section-header text-center mb-5">
-    <div class="glass-badge mb-3">Featured Work</div>
-    <h2 class="section-title text-gradient">
+  <header class="section-heading">
+    <span class="eyebrow">Featured Work</span>
+    <h2 class="section-title">
       Recent Creations
     </h2>
-    <p class="section-description mx-auto mt-3">
+    <p class="section-description">
       A showcase of Full Stack proficiency, clean architectural design, and a quality-first mindset.
     </p>
-  </div>
+  </header>
 
   <div class="row g-4">
     @for (project of projects; track trackByProjectId($index, project)) {
       <div class="col-md-6 col-lg-4">
-        <div class="project-card glass-panel h-100 d-flex flex-column">
+        <article class="project-card surface-card h-100 d-flex flex-column">
           
           <div class="project-preview">
-            <img [src]="project.image" loading="lazy" class="project-image" [alt]="project.title" onerror="this.src='assets/placeholder.webp'">
-            <div class="overlay-icon glass-panel">
-              <i class="bi {{ project.icon }}"></i>
-            </div>
-            <div class="category-badge glass-badge">{{ project.category }}</div>
+            <img [src]="project.image" loading="lazy" class="project-image" [alt]="project.title">
+            <span class="category-badge">{{ project.category }}</span>
           </div>
 
           <div class="card-content p-4 d-flex flex-column flex-grow-1">
@@ -33,22 +30,22 @@
               }
             </div>
 
-            <div class="card-footer-links d-flex gap-3 mt-auto">
+            <div class="card-footer-links mt-auto">
               @for (link of project.links; track link.label) {
                 @if (link.disabled) {
-                  <button class="glass-button disabled w-100" disabled>
-                    <i class="bi {{ link.icon }}"></i> {{ link.label }}
+                  <button class="site-button" disabled>
+                    <i class="bi {{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
                   </button>
                 } @else {
-                  <a [href]="link.url" target="_blank" class="glass-button w-100 text-decoration-none text-center">
-                    <i class="bi {{ link.icon }} me-2"></i> {{ link.label }}
+                  <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="site-button">
+                    <i class="bi {{ link.icon }}" aria-hidden="true"></i> {{ link.label }}
                   </a>
                 }
               }
             </div>
           </div>
 
-        </div>
+        </article>
       </div>
     }
   </div>

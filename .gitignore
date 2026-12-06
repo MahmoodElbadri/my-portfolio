@@ -5,6 +5,8 @@
 /tmp
 /out-tsc
 /bazel-out
+/MonsterAsp/bin/
+/MonsterAsp/obj/
 
 # Node
 /node_modules

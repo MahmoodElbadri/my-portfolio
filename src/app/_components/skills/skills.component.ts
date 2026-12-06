@@ -12,7 +12,6 @@ interface Skill {
 interface SkillCategory {
   title: string;
   icon: string;
-  gradient: string;
   skills: Skill[];
   description: string;
 }
@@ -33,7 +32,6 @@ export class SkillsComponent implements OnInit {
     {
       title: 'Backend Development',
       icon: 'bi-server',
-      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       description: 'Building robust, scalable server-side applications',
       skills: [
         { name: '.NET 10', level: 95, category: 'backend', icon: 'bi-code-square', color: '#512BD4' },
@@ -46,7 +44,6 @@ export class SkillsComponent implements OnInit {
     {
       title: 'Frontend Development',
       icon: 'bi-palette',
-      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
       description: 'Crafting beautiful, responsive user interfaces',
       skills: [
         { name: 'Angular 18', level: 90, category: 'frontend', icon: 'bi-app-indicator', color: '#DD0031' },
@@ -59,7 +56,6 @@ export class SkillsComponent implements OnInit {
     {
       title: 'Database & Architecture',
       icon: 'bi-database',
-      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
       description: 'Designing efficient data structures and patterns',
       skills: [
         { name: 'SQL Server', level: 88, category: 'database', icon: 'bi-database', color: '#CC2927' },
@@ -72,7 +68,6 @@ export class SkillsComponent implements OnInit {
     {
       title: 'Quality Assurance',
       icon: 'bi-shield-check',
-      gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
       description: 'Ensuring code quality and reliability',
       skills: [
         { name: 'Unit Testing', level: 88, category: 'qa', icon: 'bi-check2-circle', color: '#10B981' },
@@ -86,13 +81,11 @@ export class SkillsComponent implements OnInit {
 
   // Tools & Technologies
   tools = [
-    // we will use fa-brands for icons
-    { name: 'Git', icon: 'fa-brands fa-git', color: '#F05032' },
-    { name: 'Azure', icon: 'fab fa-microsoft', color: '#0089D6' },
-    { name: 'VS Code', icon: 'fa-solid fa-code', color: '#007ACC' },
-    { name: 'GitHub', icon: 'fab fa-github', color: '#007ACC' },
-    { name: 'Trello', icon: 'fab fa-trello', color: '#007ACC' },
-
+    { name: 'Git', icon: 'bi-git' },
+    { name: 'Azure', icon: 'bi-microsoft' },
+    { name: 'VS Code', icon: 'bi-code-slash' },
+    { name: 'GitHub', icon: 'bi-github' },
+    { name: 'Trello', icon: 'bi-trello' },
   ];
 
   // Stats

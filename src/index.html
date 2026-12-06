@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -10,6 +10,8 @@
     <title>Mahmood Elbadri | Full Stack .NET Developer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#191f2a" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
     <!-- preconnect بس من غير preload -->
@@ -61,7 +63,8 @@
   <body>
     <app-root></app-root>
 
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <form name="contact" method="POST" netlify netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
       <input type="text" name="name" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>

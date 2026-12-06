@@ -1,206 +1,121 @@
-.skills-section {
-  position: relative;
-  z-index: 2;
-}
-
-/* Header */
-
-.section-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 800;
-}
-
-.section-description {
-  max-width: 600px;
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
-/* Stats */
-
 .stat-card {
-  text-align: center;
+  padding: clamp(0.85rem, 2.5vw, 1.6rem);
 }
 
 .stat-icon {
-  width: 65px;
-  height: 65px;
-  margin: auto;
-  margin-bottom: 18px;
-  border-radius: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: linear-gradient(
-    135deg,
-    var(--accent-1),
-    var(--accent-2)
-  );
-
-  i {
-    font-size: 1.7rem;
-    color: white;
-  }
+  color: var(--accent);
+  font-size: 1.15rem;
 }
 
 .stat-value {
-  font-size: 2rem;
-  font-weight: 800;
-  color: white;
+  margin: 0.45rem 0 0.2rem;
+  color: var(--accent);
+  font: 400 clamp(2.4rem, 5vw, 3.65rem)/1 var(--font-display);
+  letter-spacing: -0.075em;
 }
 
-.stat-label {
+.stat-label,
+.category-description,
+.skill-percent {
+  margin: 0;
   color: var(--text-secondary);
-  font-size: .95rem;
+  font-size: 0.875rem;
 }
-
-/* Categories */
 
 .skill-card {
-  transition: .35s ease;
+  padding: clamp(1rem, 3vw, 1.85rem);
+}
+
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .category-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  i {
-    color: white;
-    font-size: 1.4rem;
-  }
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-size: 1.2rem;
 }
 
-.category-title {
-  color: white;
-  font-size: 1.25rem;
-  margin: 0;
-  font-weight: 700;
+.category-title,
+.tools-title {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.35rem, 3vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
 }
 
-.category-description {
-  color: var(--text-secondary);
-  margin: 0;
-  font-size: .95rem;
-}
-
-/* Skills */
-
-.skill-item {
-  margin-bottom: 20px;
+.skill-item + .skill-item {
+  margin-top: 0.9rem;
 }
 
 .skill-name {
-  color: white;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
 
   i {
-    margin-right: 10px;
-    color: var(--accent-1);
+    margin-right: 0.35rem;
+    color: var(--accent);
   }
 }
 
 .skill-percent {
-  color: var(--text-secondary);
-  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-shell {
-  height: 8px;
-  background: rgba(255,255,255,.06);
-  border-radius: 50px;
+  height: 5px;
   overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface-raised);
 }
 
 .progress-fill {
   height: 100%;
-  border-radius: 50px;
-
-  background: linear-gradient(
-    90deg,
-    var(--accent-1),
-    var(--accent-2),
-    var(--accent-3)
-  );
-
-  box-shadow: 0 0 18px rgba(59,130,246,.35);
-  transition: 1s ease;
+  border-radius: inherit;
+  background: var(--accent);
 }
 
-/* Hover */
-
-.skill-card:hover {
-  transform: translateY(-6px);
-}
-
-/* Responsive */
-
-@media(max-width:768px) {
-
-  .section-title {
-    font-size: 2.3rem;
-  }
-
-  .stat-value {
-    font-size: 1.7rem;
-  }
-
-}
-
-/* ========================
-   Tools Section
-======================== */
-
-.tools-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: white;
-}
-
-.tools-grid {
+.tools-section {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  justify-content: center;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.tools-title {
+  margin: 0;
+}
+
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .tool-chip {
-  padding: 16px 24px;
-  border-radius: 18px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 170px;
-  justify-content: center;
-  transition: .35s ease;
-}
-
-.tool-chip i {
-  font-size: 1.3rem;
-  color: var(--accent-1);
-}
-
-.tool-chip span {
-  color: white;
-  font-weight: 500;
-}
-
-.tool-chip:hover {
-  transform: translateY(-6px) scale(1.03);
-  border-color: var(--glass-glow);
-}
-
-/* Responsive */
-
-@media(max-width:768px){
-
-  .tool-chip{
-    min-width: 140px;
-    padding: 14px 18px;
-  }
-
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 650;
 }

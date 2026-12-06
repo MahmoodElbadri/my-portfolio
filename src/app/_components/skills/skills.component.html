@@ -1,125 +1,64 @@
-<section class="skills-section" id="skills">
-  <div class="container px-4 px-lg-5">
+<div class="container px-4 px-lg-5">
+  <header class="section-heading">
+    <span class="eyebrow">Expertise</span>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <p class="section-description">Quality-focused development across the full stack.</p>
+  </header>
 
-    <!-- Header -->
-    <div class="section-header text-center mb-5">
-      <div class="glass-badge mb-3">Expertise</div>
-
-      <h2 class="section-title text-gradient">
-        Skills & Technologies
-      </h2>
-
-      <p class="section-description mx-auto mt-3">
-        Quality-focused development across the full stack.
-      </p>
-    </div>
-
-    <!-- Stats -->
-    <div class="row g-4 mb-5 justify-content-center">
-
-      @for (stat of stats; track stat.label) {
-        <div class="col-md-6 col-lg-3">
-
-          <div class="glass-panel stat-card p-4 h-100">
-
-            <div class="stat-icon">
-              <i [class]="'bi ' + stat.icon"></i>
-            </div>
-
-            <div class="stat-value">{{ stat.value }}</div>
-            <div class="stat-label">{{ stat.label }}</div>
-
-          </div>
-
+  <div class="row g-3 mb-4">
+    @for (stat of stats; track stat.label) {
+      <div class="col-6 col-lg-3">
+        <div class="surface-card stat-card h-100">
+          <i class="bi stat-icon" [ngClass]="stat.icon" aria-hidden="true"></i>
+          <p class="stat-value">{{ stat.value }}</p>
+          <p class="stat-label">{{ stat.label }}</p>
         </div>
-      }
-
-    </div>
-
-    <!-- Categories -->
-    <div class="row g-4">
-
-      @for (category of skillCategories; track category.title) {
-
-        <div class="col-lg-6">
-
-          <div class="glass-panel skill-card p-4 h-100">
-
-            <div class="d-flex align-items-center mb-4">
-
-              <div class="category-icon me-3"
-                   [style.background]="category.gradient">
-
-                <i [class]="'bi ' + category.icon"></i>
-
-              </div>
-
-              <div>
-                <h3 class="category-title">
-                  {{ category.title }}
-                </h3>
-
-                <p class="category-description">
-                  {{ category.description }}
-                </p>
-              </div>
-
-            </div>
-
-            <!-- Skills -->
-            <div class="skills-list">
-
-              @for (skill of category.skills; track skill.name) {
-
-                <div class="skill-item">
-
-                  <div class="d-flex justify-content-between mb-2">
-
-                    <div class="skill-name">
-                      <i [class]="'bi ' + skill.icon"></i>
-                      {{ skill.name }}
-                    </div>
-
-                    <div class="skill-percent">
-                      {{ getSkillLevel(skill.name).toFixed(0) }}%
-                    </div>
-
-                  </div>
-
-                  <div class="progress-shell">
-
-                    <div class="progress-fill"
-                      [style.width]="getSkillLevel(skill.name)+'%'">
-                    </div>
-
-                  </div>
-
-                </div>
-
-              }
-
-            </div>
-
-          </div>
-
-        </div>
-
-      }
-
-    </div>
-
-    <!-- Tools Section -->
-    <div class="tools-section mt-5 pt-4 text-center">
-      <h3 class="tools-title text-white mb-4 fs-4">My Daily Stack</h3>
-      <div class="d-flex flex-wrap justify-content-center gap-3">
-        @for (tool of tools; track tool.name) {
-          <div class="glass-badge d-flex align-items-center px-4 py-2" [style.borderColor]="tool.color + '40'">
-            <i [class]="'fa ' + tool.icon + ' me-2 fs-5'" [style.color]="tool.color"></i>
-            <span class="text-white">{{ tool.name }}</span>
-          </div>
-        }
       </div>
-    </div>
-
+    }
   </div>
-</section>
+
+  <div class="row g-4">
+    @for (category of skillCategories; track category.title) {
+      <div class="col-lg-6">
+        <div class="surface-card skill-card h-100">
+          <div class="category-heading">
+            <div class="category-icon">
+              <i class="bi" [ngClass]="category.icon" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="category-title">{{ category.title }}</h3>
+              <p class="category-description">{{ category.description }}</p>
+            </div>
+          </div>
+
+          @for (skill of category.skills; track skill.name) {
+            <div class="skill-item">
+              <div class="d-flex justify-content-between gap-2 mb-2">
+                <span class="skill-name">
+                  <i class="bi" [ngClass]="skill.icon" aria-hidden="true"></i>
+                  {{ skill.name }}
+                </span>
+                <span class="skill-percent">{{ getSkillLevel(skill.name).toFixed(0) }}%</span>
+              </div>
+              <div class="progress-shell" aria-hidden="true">
+                <div class="progress-fill" [style.width.%]="getSkillLevel(skill.name)"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="tools-section">
+    <h3 class="tools-title">My Daily Stack</h3>
+    <ul class="tool-list">
+      @for (tool of tools; track tool.name) {
+        <li class="tool-chip">
+          <i class="bi" [ngClass]="tool.icon" aria-hidden="true"></i>
+          {{ tool.name }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>
