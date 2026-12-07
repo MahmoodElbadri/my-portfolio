@@ -17,7 +17,6 @@ I am a Full-Stack Developer focused on building scalable web applications using 
 
 **[Visit My Portfolio](https://mahmood-elbadri.runasp.net/)**
 
-<<<<<<< HEAD
 ## Contact form on Netlify and MonsterASP
 
 Netlify Forms receives messages from both sites. The MonsterASP app forwards its form submissions to Netlify and saves a private copy of each verified submission when Netlify calls the webhook.
@@ -38,9 +37,6 @@ dotnet publish MonsterAsp/Portfolio.csproj -c Release -o dist/monsterasp
 The MonsterASP app forwards submissions to `https://mahmood-elbadri.netlify.app/` by default. Set `Contact__NetlifyUrl` on MonsterASP if the Netlify address changes.
 
 ## Running unit tests
-=======
-## ✨ Features
->>>>>>> 6b1ab8c2efa9062574b4286a23793bd5501d82c5
 
 - Modern and responsive user interface.
 - Interactive particle background.
